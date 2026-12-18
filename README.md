@@ -1,67 +1,37 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/banner.svg" width="100%" alt="InariNGT-Ofiicial · 月下的鲸、金色卫星和一段声波">
+</p>
 
-<img src="./assets/banner.svg" alt="InariNGT — 用 vibe coding 的速度，造可复现的产物" width="100%" />
+我用代码拍 MV，做 Live2D，也给虚拟角色编动作、配声音。成片在 [B 站](https://space.bilibili.com/109431227)，这里放源码和制作手记。
 
-</div>
+<p align="center">
+  <a href="https://github.com/InariNGT-Ofiicial/Live2D-AutoRig/blob/main/docs/showcase.md#悬浮值班"><img src="https://raw.githubusercontent.com/InariNGT-Ofiicial/Live2D-AutoRig/7284a28cd621fbddd6236304020a055c2414aa3d/docs/showcase/orbit-web.png" alt="《悬浮值班》里，拉菲Ⅱ在夜港展开机械翼" width="32%"></a>
+  <a href="https://github.com/InariNGT-Ofiicial/Five-Millennia-MV"><img src="https://raw.githubusercontent.com/InariNGT-Ofiicial/Five-Millennia-MV/82c2fb81fe84246c9217cfb61413db3bdf665835/docs/cover.jpg" alt="《上下五千年》木刻风龙首与手写片名" width="32%"></a>
+  <a href="https://github.com/InariNGT-Ofiicial/dsh-bili-humanism"><img src="https://raw.githubusercontent.com/InariNGT-Ofiicial/dsh-bili-humanism/34ebde5e95ab9ab6041c5ad45abc437c3f04a61a/docs/assets/header.png" alt="《明日的信笺》画面上的问题：人类是什么？" width="32%"></a>
+</p>
 
-**我关心的问题很具体：同一条链跑第二遍，能不能得到同样的东西。**
+**[Live2D AutoRig](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig)　·　悬浮值班**<br>
+拉菲Ⅱ听见提示音，抬头找机械兔，再展翼、眨眼。我把拆件、绑定和试模的工具放进仓库，配上[三套同人作品的制作图解](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig/blob/main/docs/showcase.md)和[《月航》调参手记](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig/blob/main/docs/autoloop.md)。
 
-写代码可以很快，但「快」不该以「下次跑出别的结果」为代价。所以我做的项目大多在同一个方向上——
-把创作过程拆成**确定的编译链**：输入定了，输出就该定，改一版不是重做一遍，而是重跑一次。
+**[上下五千年 · 掠城版](https://github.com/InariNGT-Ofiicial/Five-Millennia-MV)　·　木刻 MV**<br>
+长安这一镜，镜头从纸风车的握杆移到花茎。唱到「开」字时，花瓣才铺开。可以把[第 4833 帧前后的画面](https://github.com/InariNGT-Ofiicial/Five-Millennia-MV/blob/main/docs/bloom.jpg)和[绘制花瓣的 Python 代码](https://github.com/InariNGT-Ofiicial/Five-Millennia-MV/blob/main/work/长卷掠城/capital_camera.py)放在一起看。
 
-<sub>*I vibe-code for speed, but I aim at artifacts that reproduce — same input, same output, every time.*</sub>
+**[明日的信笺](https://github.com/InariNGT-Ofiicial/dsh-bili-humanism)　·　B 站内容学习**<br>
+AI 看完视频，会想问人什么？我给 DeepSeek Harness（DSH）做了这个插件。它把字幕、画面和出处整理成本地手账，写完还可以[留一个问题](https://github.com/InariNGT-Ofiicial/dsh-bili-humanism/blob/main/docs/POST_VIEWING_QUESTION.md)。
 
----
+## 鲸语 · 和角色互动
 
-## 🔧 编译链：把创作变成可重跑的产物
+**[Live2D 动作工作台](https://github.com/InariNGT-Ofiicial/jingyu-live2d-agent)**　把「先侧目，再抚胸微笑，最后回正」排成动作时间线，在网页或 VTube Studio 里回放。
 
-### [webgal-screenplay-compiler](https://github.com/InariNGT-Ofiicial/webgal-screenplay-compiler)
+**[数字人视频通话](https://github.com/InariNGT-Ofiicial/jingyu-digital-human)**　角色还托着腮，你已经问了下一句。她可以先接话，让手上的动作自然收尾。
 
-**把一份文字剧本，编译成一部可玩的 WebGAL 视觉小说。**
+## 其他作品与工具
 
-`JavaScript` · `MIT` · 零第三方依赖 · 96 项自动化测试
-
-它不做 VN 引擎，它做 VN 引擎的**上游**——补上成熟引擎缺的那一段「剧本 → 原生场景文件」的编译工具链。产物丢进未经一行修改的上游 WebGAL 就能玩，永远不用跟着上游升级打补丁。
-
-### [DS-DFH-1](https://github.com/InariNGT-Ofiicial/DS-DFH-1)
-
-**《东方红一号》代码渲染 MV —— 每一帧都是歌曲时间 `t` 的纯函数。**
-
-`Python` · `MIT` · 1280×720 / 24fps · 琥珀荧光屏 TUI 风格 · 零外部图像素材
-
-没有素材库，没有逐帧手调。给定 `t`，画面就是确定的——这让「改一版」从「重做一遍」变成「重跑一次」。上面那张 banner 的波形，就是这套审美的延伸。
-
----
-
-## 🎙 语音与内容管线
-
-在 DSH 宿主里跑的一组工具，把「声音」和「内容」也当作可复现的管线来处理。
-
-- **[`dsh-anime-voice`](https://github.com/InariNGT-Ofiicial/dsh-anime-voice)** · `Python`<br>番剧角色台词提取 → GPT-SoVITS v2 训练配音，含宿主实测记录
-- **[`dsh-train-pipeline`](https://github.com/InariNGT-Ofiicial/dsh-train-pipeline)** · `JavaScript`<br>本地语音数据集、DDSP Reflow 训练、翻唱管线声线注册；Yoshino demo checkpoint 在 Releases
-- **[`dsh-cover-pipeline`](https://github.com/InariNGT-Ofiicial/dsh-cover-pipeline)** · `JavaScript`<br>AI 翻唱管线的落地实现，与上面的训练链配套
-- **[`dsh-bili-humanism`](https://github.com/InariNGT-Ofiicial/dsh-bili-humanism)** · `JavaScript` · `MIT`<br>B站内容学习：分层取稿 → 证据化理解 → 可修正记忆 → 本地交付。历史/收藏/点赞/投币为人类独立开关，默认全关
-
-<sub>授权说明：`dsh-anime-voice` 尚未声明 license，两个 pipeline 仓库标记为 `NOASSERTION`。想复用请先开 issue 问一句。</sub>
+- **影像**　[东方红一号](https://github.com/InariNGT-Ofiicial/DS-DFH-1) 用琥珀色终端画卫星与火箭。[UNO 手书](https://github.com/InariNGT-Ofiicial/uno-ds-reconstruction) 记录如何选关键帧、对齐动作。
+- **互动**　[WebGAL 剧本编译器](https://github.com/InariNGT-Ofiicial/webgal-screenplay-compiler) 把剧本编成视觉小说。[江城学园 FES 场刊](https://github.com/InariNGT-Ofiicial/fes-digital-program) 可以查节目、找摊和集章。
+- **声音**　[台词提取](https://github.com/InariNGT-Ofiicial/dsh-anime-voice) · [DDSP 训练](https://github.com/InariNGT-Ofiicial/dsh-train-pipeline) · [多模型训练](https://github.com/InariNGT-Ofiicial/dsh-advanced-training) · [翻唱混音](https://github.com/InariNGT-Ofiicial/dsh-cover-pipeline) · [晓伊低语](https://github.com/InariNGT-Ofiicial/dsh-whisper-tts)
+- **DSH 插件**　[科研软件桥接](https://github.com/InariNGT-Ofiicial/dsh-research-toolkit) · [QQ 接入](https://github.com/InariNGT-Ofiicial/dsh-qq-agent-kit) · [插件更新](https://github.com/InariNGT-Ofiicial/dsh-plugin-updates)
 
 ---
 
-## 🧰 技术栈
-
-`Python` · `JavaScript / Node.js` · `Pillow` · 计算机视觉与标注 · 程序化生成 · 编译链与 DSL 设计
-
----
-
-## 📌 现在在做
-
-把同一套「编译链」思路往更多创作场景上推：剧本、影像、音频、视觉标注。
-
-凡是**「输入确定就该输出确定」**的地方，我都有兴趣把它做成可复现的。
-
----
-
-## 📫 联系
-
-对哪个项目有想法、或者发现 bug，欢迎直接到对应的仓库开 issue。
-
-也可以在 [B站](https://space.bilibili.com/109431227) 找到我。
+[全部仓库](https://github.com/InariNGT-Ofiicial?tab=repositories)　·　[在 B 站找我](https://space.bilibili.com/109431227)　·　欢迎提 Issue。
